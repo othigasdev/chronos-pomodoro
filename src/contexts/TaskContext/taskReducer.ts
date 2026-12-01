@@ -44,6 +44,12 @@ export function taskReducer (state: TaskStateModel, action: TaskActionModel): Ta
                 formattedSecondsRemaining: formatSecondsToMinutes(action.payload.secondsRemaining),
             }
         }
+        case TaskActionTypes.CHANGE_SETTINGS: {
+            return {
+                ...state,
+                config: { ...action.payload }
+            }
+        }
         case TaskActionTypes.COMPLETE_TASK: {
             return {
                 ...state,
